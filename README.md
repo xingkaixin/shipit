@@ -78,10 +78,14 @@ five-second export and poster in `public/examples/`. The video loads on demand.
 The guide remains readable without JavaScript; the editor requires JavaScript.
 
 Guide text uses `data-guide-message` keys from `src/i18n/messages.ts` so it follows
-the editor language. After Vite builds, `scripts/build-locales.ts` generates all
-three static pages from the same HTML template and messages. Keep the English
+the editor language. After Vite builds, `scripts/build-locales.ts` generates the
+three localized homepages (`/`, `/zh-cn/`, `/ja/`) plus English scenario landing
+pages (`/product-hunt-launch-video/`, `/app-store-release-video/`) from the same
+HTML template, messages, and `src/i18n/landing-pages.ts`. Keep the English
 template and messages in sync for development; production text comes from the
-messages. Canonical URLs and reciprocal hreflang links identify each version.
+messages. Canonical URLs and reciprocal hreflang links identify each localized
+version, while single-language landing pages carry self-referencing canonicals
+and preload their matching starter preset in the editor.
 When product capabilities change, update the guide, metadata, and `public/llms.txt`.
 Update sitemap `lastmod` only for substantive page changes, not every deployment.
 Workers serves the top-level `404.html` for unknown addresses with a real 404 status.
@@ -91,14 +95,17 @@ Workers serves the top-level `404.html` for unknown addresses with a real 404 st
 Umami tracks only `shipit.xingkaixin.me`; local development and Worker previews
 are excluded. Hash navigation does not create separate page paths. Events:
 
-| Event              | Meaning                                              |
-| ------------------ | ---------------------------------------------------- |
-| `guide-open`       | Opens the product guide from the editor              |
-| `guide-start`      | Returns to the editor from the guide                 |
-| `export-start`     | Starts an export after validation                    |
-| `export-complete`  | Encodes the MP4 and triggers its browser download    |
-| `export-failed`    | Export fails, with a fixed error code                |
-| `export-cancelled` | Export is cancelled, including configuration changes |
+| Event               | Meaning                                              |
+| ------------------- | ---------------------------------------------------- |
+| `guide-open`        | Opens the product guide from the editor              |
+| `guide-start`       | Returns to the editor from the guide                 |
+| `try-preset`        | Applies a one-click starter preset                   |
+| `change-resolution` | Switches output resolution between 1080p and 4K      |
+| `export-start`      | Starts an export after validation                    |
+| `export-complete`   | Encodes the MP4 and triggers its browser download    |
+| `export-mp4`        | Mirrors completed MP4 downloads for funnel reporting |
+| `export-failed`     | Export fails, with a fixed error code                |
+| `export-cancelled`  | Export is cancelled, including configuration changes |
 
 Export events include only aspect ratio, resolution, frame rate, and language;
 they never include product text, filenames, images, or generated videos. Tracker
@@ -131,16 +138,15 @@ language pages and `public/_headers` are preserved.
 
 Use the system `cf` CLI installed globally through mise and already authenticated
 with Cloudflare. Neither `cf` nor Wrangler is a project dependency. This deployment
-flow is verified with `cf` 1.0.0-beta.12.
+flow is verified with `cf` 1.0.0-rc.6.
 
 ```bash
 pnpm deploy:cf
 ```
 
-The command builds the site, packages `dist` into the CLI's v0 Build Output
-under `.cloudflare/output/v0`, and runs `cf deploy --prebuilt`. The small
-`scripts/build-cloudflare.ts` packaging step avoids installing a Cloudflare build
-plugin for this static site. The output format is currently beta; validate it
-with `cf deploy --prebuilt --dry-run` after upgrading the global CLI.
+The command builds the site and runs `cf deploy dist`, which prepares the v1
+Build Output under `.cloudflare/output` using `cloudflare.config.ts` and deploys
+the static Worker assets. Validate configuration changes with
+`cf deploy dist --dry-run`.
 
 Cloudflare Web Analytics is disabled. Umami is the only site analytics tracker.

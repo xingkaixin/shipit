@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/build-locales.ts",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
-    "deploy:cf": "pnpm build && node scripts/build-cloudflare.ts && cf deploy --prebuilt",
+    "deploy:cf": "pnpm build && cf deploy dist",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "lint": "oxlint --react-plugin --jsx-a11y-plugin --vitest-plugin --deny-warnings .",
