@@ -9,9 +9,14 @@ Languages: [English](https://shipit.xingkaixin.me/),
 [简体中文](https://shipit.xingkaixin.me/zh-cn/),
 [日本語](https://shipit.xingkaixin.me/ja/).
 
+Use-case pages:
+- [Product Hunt Launch Video Maker](https://shipit.xingkaixin.me/product-hunt-launch-video/)
+- [App Launch Teaser Video Generator for iOS & Web Apps](https://shipit.xingkaixin.me/app-store-release-video/)
+
 ## Capabilities
 
-- Creates landscape and portrait product release videos.
+- Includes one-click starter presets for Product Hunt launches, iOS apps, and CLI/SaaS updates.
+- Creates landscape (16:9) and portrait (9:16) product release videos.
 - Exports 1080p or 4K MP4 files at 30 or 60 FPS.
 - Provides independently selectable backgrounds and color themes.
 - Frames product screenshots in a browser, MacBook, or iPhone, or without a frame.
@@ -33,7 +38,7 @@ are not uploaded to Shipit or Cloudflare.
 ## Usage and example
 
 [Product guide and real export example](https://shipit.xingkaixin.me/#product-guide)
-explains how to add assets, choose a style, and export an MP4.
+explains how to try a starter preset, add assets, choose a style, and export an MP4.
 
 Output support depends on the browser and device. Shipit checks the selected
 configuration at runtime; use 1080p on mobile or memory-constrained devices.
