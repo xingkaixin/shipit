@@ -88,6 +88,12 @@ describe("useVideoExport", () => {
       frameRate: 30,
       locale: "en",
     })
+    expect(window.umami.track).toHaveBeenCalledWith("export-mp4", {
+      aspectRatio: "landscape",
+      resolution: "1080p",
+      frameRate: 30,
+      locale: "en",
+    })
   })
 
   it("cancels an in-flight export when the composition changes", async () => {

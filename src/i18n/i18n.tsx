@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { landingPageFromPath } from "@/i18n/landing-pages"
 import { EN_MESSAGES, type MessageKey } from "@/i18n/messages"
 import {
   LOCALES,
@@ -28,9 +29,16 @@ const DEFAULT_CONTEXT: I18nContextValue = {
 const I18nContext = React.createContext<I18nContextValue>(DEFAULT_CONTEXT)
 
 export function I18nProvider({ children }: React.PropsWithChildren) {
-  const [locale, setLocale] = React.useState<AppLocale>(() =>
+  const [locale, setLocaleState] = React.useState<AppLocale>(() =>
     localeFromPath(window.location.pathname)
   )
+  const [isLandingPage, setIsLandingPage] = React.useState<boolean>(
+    () => landingPageFromPath(window.location.pathname) !== null
+  )
+  const setLocale = React.useCallback((nextLocale: AppLocale) => {
+    setIsLandingPage(false)
+    setLocaleState(nextLocale)
+  }, [])
   const translateCurrentLocale = React.useCallback(
     (key: MessageKey, variables?: TranslationVariables) =>
       translate(locale, key, variables),
@@ -38,13 +46,20 @@ export function I18nProvider({ children }: React.PropsWithChildren) {
   )
 
   React.useEffect(() => {
-    const syncLocale = () => setLocale(localeFromPath(window.location.pathname))
+    const syncLocale = () => {
+      setIsLandingPage(landingPageFromPath(window.location.pathname) !== null)
+      setLocaleState(localeFromPath(window.location.pathname))
+    }
     window.addEventListener("popstate", syncLocale)
     return () => window.removeEventListener("popstate", syncLocale)
   }, [])
 
   React.useEffect(() => {
     document.documentElement.lang = locale
+    if (isLandingPage) {
+      return
+    }
+
     const title = translateCurrentLocale("app.title")
     const description = translateCurrentLocale("app.description")
 
@@ -63,7 +78,16 @@ export function I18nProvider({ children }: React.PropsWithChildren) {
     )
     if (schemaElement?.textContent) {
       const schema = JSON.parse(schemaElement.textContent)
-      schema.description = description
+      if (Array.isArray(schema["@graph"])) {
+        const appNode = schema["@graph"].find(
+          (node: Record<string, unknown>) => node["@type"] === "WebApplication"
+        )
+        if (appNode) {
+          appNode.description = description
+        }
+      } else {
+        schema.description = description
+      }
       schemaElement.textContent = JSON.stringify(schema).replaceAll(
         "<",
         "\\u003c"
@@ -84,7 +108,7 @@ export function I18nProvider({ children }: React.PropsWithChildren) {
         LOCALES[locale].path + window.location.search + window.location.hash
       )
     }
-  }, [locale, translateCurrentLocale])
+  }, [isLandingPage, locale, translateCurrentLocale])
 
   const value = React.useMemo<I18nContextValue>(
     () => ({
@@ -92,7 +116,7 @@ export function I18nProvider({ children }: React.PropsWithChildren) {
       setLocale,
       t: translateCurrentLocale,
     }),
-    [locale, translateCurrentLocale]
+    [locale, setLocale, translateCurrentLocale]
   )
 
   return <I18nContext value={value}>{children}</I18nContext>

@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { trackExport } from "@/lib/analytics"
+import { trackEvent, trackExport } from "@/lib/analytics"
 import { useI18n } from "@/i18n/i18n"
 import type { MessageKey } from "@/i18n/messages"
 import {
@@ -118,6 +118,7 @@ export function useVideoExport(composition: ReleaseComposition) {
       )
       setState({ status: "completed" })
       trackExport("export-complete", eventData)
+      trackEvent("export-mp4", eventData)
     } catch (error) {
       if (isAbortError(error)) {
         trackExport("export-cancelled", eventData)

@@ -8,6 +8,27 @@ export const EN_MESSAGES = {
     "Make a five-second announcement for an app launch, a software release, or a new version. Combine a logo, product screenshot, and release details in a silent MP4. Shipit does not record screen walkthroughs or add audio.",
   "guide.summary": "Logo and screenshots → a 5-second MP4, made locally.",
   "guide.link": "Guide & example",
+  "preset.label": "Try a preset",
+  "preset.productHunt": "Product Hunt",
+  "preset.iosApp": "iOS App",
+  "preset.cliSaas": "CLI / SaaS",
+  "guide.presets.title": "Start from a launch template",
+  "guide.presets.productHunt.title": "Product Hunt Launch",
+  "guide.presets.productHunt.meta": "16:9 · Chrome frame · 4K MP4",
+  "guide.presets.productHunt.text":
+    "Bold launch styling with a framed web UI screenshot ready for your Product Hunt gallery and launch post.",
+  "guide.presets.iosApp.title": "iOS & Mobile App Release",
+  "guide.presets.iosApp.meta": "9:16 · iPhone frame · 4K MP4",
+  "guide.presets.iosApp.text":
+    "Vertical 9:16 release teaser with an iPhone frame for App Store launches, X, Reels, and social updates.",
+  "guide.presets.cliSaas.title": "CLI & SaaS Version Update",
+  "guide.presets.cliSaas.meta": "16:9 · MacBook frame · 4K MP4",
+  "guide.presets.cliSaas.text":
+    "Highlight a new version badge, install command, and desktop screenshot in a clean developer release film.",
+  "guide.presets.try": "Try in editor",
+  "guide.presets.page": "Read guide",
+  "guide.pages.productHunt": "Product Hunt launch video",
+  "guide.pages.appStore": "iOS & web app teaser",
   "guide.title": "Create a 5-second product release video",
   "guide.intro":
     "Shipit is a free video maker for product launches and version updates. Add your logo, an optional screenshot, and release details. Preview the animation and export an MP4 entirely in your browser.",
@@ -234,18 +255,39 @@ export const EN_MESSAGES = {
 export type MessageKey = keyof typeof EN_MESSAGES
 
 export const ZH_CN_MESSAGES: Record<MessageKey, string> = {
-  "guide.faq": "发布视频常见问题",
-  "guide.free.title": "Shipit 可以免费使用吗？",
+  "guide.faq": "产品发布短视频常见问题",
+  "guide.free.title": "Shipit 是免费且无水印的产品宣传片工具吗？",
   "guide.free.text":
-    "可以。无需注册或订阅，即可制作和下载无水印的发布视频。Logo 和产品截图都在浏览器中本地处理。",
-  "guide.use.title": "可以制作哪种产品视频？",
+    "是的。无需注册或订阅，即可免费在线生成并导出 1080p 或 4K 无水印 MP4 产品宣传片。Logo、截图与视频编码全部在浏览器本地完成。",
+  "guide.use.title": "可以用 Shipit 制作哪些产品发布短视频？",
   "guide.use.text":
-    "适合为应用上线、软件发布或版本更新制作 5 秒预告。把 Logo、产品截图和发布信息组合成无音频 MP4。Shipit 不提供屏幕操作录制或添加音频功能。",
-  "guide.summary": "用 Logo 和截图制作 5 秒 MP4，全程本地处理。",
+    "适合 iOS App 发版、CLI/SaaS 新版本、Product Hunt 上线，以及小红书、即刻、X 的 5 秒发版预告。把 Logo、带设备外壳的截图和版本信息组合成无音频 MP4，不提供屏幕操作录制或配音。",
+  "guide.summary": "用 Logo 和截图在线生成 5 秒无水印 4K MP4，全程本地处理。",
   "guide.link": "使用说明与示例",
-  "guide.title": "制作 5 秒产品发布视频",
+  "preset.label": "一键体验",
+  "preset.productHunt": "Product Hunt 上线",
+  "preset.iosApp": "iOS App 发版",
+  "preset.cliSaas": "CLI / SaaS 新版本",
+  "guide.presets.title": "一键套用热门发版模板",
+  "guide.presets.productHunt.title": "Product Hunt 上线预告",
+  "guide.presets.productHunt.meta": "16:9 横屏 · Chrome 外壳 · 4K MP4",
+  "guide.presets.productHunt.text":
+    "适合新产品首发的醒目配色与浏览器截图展示，一键预览并导出无水印宣传短片。",
+  "guide.presets.iosApp.title": "iOS / 移动 App 发版",
+  "guide.presets.iosApp.meta": "9:16 竖屏 · iPhone 外壳 · 4K MP4",
+  "guide.presets.iosApp.text":
+    "竖屏 9:16 搭配 iPhone 真机外壳，适合 App Store 更新、小红书、即刻与 X 动态传播。",
+  "guide.presets.cliSaas.title": "CLI / SaaS 版本更新",
+  "guide.presets.cliSaas.meta": "16:9 横屏 · MacBook 外壳 · 4K MP4",
+  "guide.presets.cliSaas.text":
+    "突出版本号、安装命令与桌面端产品截图，5 秒讲清开源工具或 SaaS 新版本亮点。",
+  "guide.presets.try": "在编辑器中试用",
+  "guide.presets.page": "查看场景页",
+  "guide.pages.productHunt": "Product Hunt 发布视频",
+  "guide.pages.appStore": "iOS 与 Web 应用预告",
+  "guide.title": "免费在线生成 5 秒产品发布短视频与 4K 宣传片",
   "guide.intro":
-    "Shipit 是免费的产品发布视频制作工具，适合新产品上线和版本更新。添加 Logo、可选的产品截图和发布信息，即可在浏览器中预览动画并本地导出 MP4。",
+    "Shipit 是面向独立开发者的免费产品发布短视频在线生成工具。上传 Logo 与产品截图，或一键体验内置模板，在浏览器本地实时预览并导出无水印 1080p / 4K MP4 产品宣传片。",
   "guide.example": "用 Shipit 制作",
   "guide.caption": "Shipit 实际导出 · 5 秒 · 1080p · 无音频",
   "guide.start": "制作你的发布视频",
@@ -275,8 +317,8 @@ export const ZH_CN_MESSAGES: Record<MessageKey, string> = {
   "guide.nojs": "编辑器需要 JavaScript。你仍可观看下方示例并阅读使用说明。",
 
   "app.description":
-    "使用 Logo 和产品截图，免费制作 5 秒产品发布视频。自定义样式、实时预览，在浏览器本地导出 1080p 或 4K MP4。",
-  "app.title": "免费产品发布视频制作器｜Shipit",
+    "免费在线生成 5 秒产品发布短视频与 4K 无水印产品宣传片。上传 Logo 与产品截图，一键套用 iOS App、CLI/SaaS、Product Hunt 模板，在浏览器本地导出 1080p 或 4K MP4。",
+  "app.title": "免费产品发布短视频在线生成｜4K 无水印产品宣传片工具 - Shipit",
   "app.skipToEditor": "跳到编辑器",
   "app.subtitle": "发布短片制作器",
   "appearance.label": "界面外观",
@@ -471,6 +513,27 @@ export const JA_MESSAGES: Record<MessageKey, string> = {
     "アプリの公開、ソフトウェアのリリース、バージョン更新を知らせる5秒の動画を作成できます。ロゴ、製品のスクリーンショット、リリース情報を音声なしのMP4にまとめます。画面操作の録画や音声の追加には対応していません。",
   "guide.summary": "ロゴとスクリーンショットから5秒のMP4をローカルで作成。",
   "guide.link": "使い方と作例",
+  "preset.label": "テンプレート",
+  "preset.productHunt": "Product Hunt",
+  "preset.iosApp": "iOSアプリ",
+  "preset.cliSaas": "CLI / SaaS",
+  "guide.presets.title": "テンプレートからすぐ試す",
+  "guide.presets.productHunt.title": "Product Hunt 公開",
+  "guide.presets.productHunt.meta": "16:9 · Chromeフレーム · 4K MP4",
+  "guide.presets.productHunt.text":
+    "Product Huntのギャラリーや公開告知向けに、ブラウザー枠付きスクリーンショットの5秒動画をすぐ作成できます。",
+  "guide.presets.iosApp.title": "iOS・モバイルアプリ更新",
+  "guide.presets.iosApp.meta": "9:16 · iPhoneフレーム · 4K MP4",
+  "guide.presets.iosApp.text":
+    "iPhoneフレーム付きの縦型9:16レイアウトで、アプリ公開やSNS向けティザーを書き出せます。",
+  "guide.presets.cliSaas.title": "CLI・SaaS リリース",
+  "guide.presets.cliSaas.meta": "16:9 · MacBookフレーム · 4K MP4",
+  "guide.presets.cliSaas.text":
+    "バージョン番号、インストールコマンド、デスクトップ画面をまとめた開発者向けリリース動画です。",
+  "guide.presets.try": "エディターで試す",
+  "guide.presets.page": "ガイドを見る",
+  "guide.pages.productHunt": "Product Hunt 公開動画",
+  "guide.pages.appStore": "iOS・Webアプリ告知",
   "guide.title": "5秒の製品リリース動画を作成",
   "guide.intro":
     "Shipitは、新製品の公開やバージョン更新に使える無料の動画作成ツールです。ロゴ、任意のスクリーンショット、リリース情報を追加し、ブラウザー内でアニメーションを確認してMP4を書き出せます。",

@@ -38,6 +38,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup()
+  delete window.umami
   vi.restoreAllMocks()
 })
 
@@ -168,5 +169,49 @@ describe("App", () => {
 
     expect(document.documentElement.classList.contains("light")).toBe(true)
     expect(window.localStorage.getItem("shipit-appearance")).toBe("light")
+  })
+
+  it("loads a starter preset with one click and tracks analytics events", () => {
+    const track = vi.fn<() => void>()
+    window.umami = { track }
+
+    renderApp()
+
+    fireEvent.click(
+      screen.getByRole("button", { name: EN_MESSAGES["preset.productHunt"] })
+    )
+
+    expect(screen.getByDisplayValue("Kite")).toBeTruthy()
+    expect(track).toHaveBeenCalledWith("try-preset", {
+      preset: "product-hunt",
+      locale: "en",
+      source: "toolbar",
+    })
+
+    const resolution = screen.getByRole("group", {
+      name: EN_MESSAGES["output.resolution.title"],
+    })
+    fireEvent.click(within(resolution).getByRole("button", { name: "4K" }))
+
+    expect(track).toHaveBeenCalledWith("change-resolution", {
+      resolution: "4k",
+      aspectRatio: "landscape",
+      frameRate: 30,
+      locale: "en",
+    })
+  })
+
+  it("preserves dedicated landing page URLs and preloads their preset", () => {
+    window.history.replaceState(null, "", "/product-hunt-launch-video/")
+    document.title =
+      "Free Product Hunt Launch Video Maker (5-Second 4K MP4, No Watermark)"
+
+    renderApp()
+
+    expect(window.location.pathname).toBe("/product-hunt-launch-video/")
+    expect(document.title).toBe(
+      "Free Product Hunt Launch Video Maker (5-Second 4K MP4, No Watermark)"
+    )
+    expect(screen.getByDisplayValue("Kite")).toBeTruthy()
   })
 })

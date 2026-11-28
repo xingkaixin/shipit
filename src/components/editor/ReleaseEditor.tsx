@@ -17,6 +17,7 @@ type ReleaseEditorProps = {
   draft: ReleaseDraft
   release: ReleaseCompositionState
   exportState: VideoExportState
+  playbackResetKey: number
   onCancelExport: () => void
   dispatch: React.Dispatch<ReleaseDraftAction>
 }
@@ -25,6 +26,7 @@ export function ReleaseEditor({
   draft,
   release,
   exportState,
+  playbackResetKey,
   onCancelExport,
   dispatch,
 }: ReleaseEditorProps) {
@@ -58,6 +60,7 @@ export function ReleaseEditor({
         composition={release.composition}
         capability={release.capability}
         exportState={exportState}
+        playbackResetKey={playbackResetKey}
         onCancelExport={onCancelExport}
         dispatch={dispatch}
       />

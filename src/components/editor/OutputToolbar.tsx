@@ -10,6 +10,7 @@ import { Icon } from "@/components/ui/icon"
 import { SegmentedControl } from "@/components/ui/segmented-control"
 import type { OutputCapabilityState } from "@/hooks/use-output-capability"
 import { useI18n } from "@/i18n/i18n"
+import { trackEvent } from "@/lib/analytics"
 import type { ReleaseDraftAction } from "@/state/release-draft-reducer"
 import {
   isAspectRatio,
@@ -33,7 +34,7 @@ export function OutputToolbar({
   capability,
   dispatch,
 }: OutputToolbarProps) {
-  const { t } = useI18n()
+  const { locale, t } = useI18n()
   const dimensions = outputDimensions(output.aspectRatio, output.resolution)
 
   return (
@@ -69,8 +70,14 @@ export function OutputToolbar({
           { value: "4k", label: "4K" },
         ]}
         onChange={(value) => {
-          if (isResolution(value)) {
+          if (isResolution(value) && value !== output.resolution) {
             dispatch({ type: "set-resolution", value })
+            trackEvent("change-resolution", {
+              resolution: value,
+              aspectRatio: output.aspectRatio,
+              frameRate: output.frameRate,
+              locale,
+            })
           }
         }}
       />

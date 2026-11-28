@@ -39,6 +39,7 @@ type ReleaseStageProps = {
   composition: ReleaseComposition
   capability: OutputCapabilityState
   exportState: VideoExportState
+  playbackResetKey: number
   onCancelExport: () => void
   dispatch: React.Dispatch<ReleaseDraftAction>
 }
@@ -47,6 +48,7 @@ export function ReleaseStage({
   composition,
   capability,
   exportState,
+  playbackResetKey,
   onCancelExport,
   dispatch,
 }: ReleaseStageProps) {
@@ -88,6 +90,20 @@ export function ReleaseStage({
       )} / ${VIDEO_DURATION_SECONDS.toFixed(1)}s`
     }
   }, [])
+
+  React.useEffect(() => {
+    if (playbackResetKey === 0) {
+      return
+    }
+
+    currentTimeReference.current = 0
+    loopStartedAtReference.current = performance.now()
+    updatePlaybackControls(0)
+    drawFrame(0)
+    if (shouldAutoplayPreview()) {
+      setIsPlaying(true)
+    }
+  }, [drawFrame, playbackResetKey, updatePlaybackControls])
 
   React.useEffect(() => {
     drawFrame(currentTimeReference.current)
